@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Risk Detection</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: white;
+            width: 90%;
+            max-width: 550px;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+        }
+
+        .title {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .title h1 {
+            color: #1d2671;
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .title p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            color: #333;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #1d2671;
+        }
+
+        .btn {
+            width: 100%;
+            background: #1d2671;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #c33764;
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #f3f6ff;
+            border-left: 5px solid #1d2671;
+            border-radius: 10px;
+            color: #222;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .note {
+            margin-top: 15px;
+            text-align: center;
+            color: #777;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="title">
+            <h1>Transaction Risk Detection</h1>
+            <p>Enter transaction details to predict fraud and risk score</p>
+        </div>
+
+        <form action="/predict" method="POST">
+
+            <div class="form-group">
+                <label for="Amount">Amount</label>
+                <input type="number" step="any" name="Amount" placeholder="Enter transaction amount" required>
+            </div>
+
+            <div class="form-group">
+                <label for="Payment_type">Payment Type</label>
+                <select name="Payment_type" required>
+                    <option value="">Select Payment Type</option>
+                    <option value="Cash Deposit">Cash Deposit</option>
+                    <option value="Credit Card">Credit Card</option>
+                    <option value="Crypto">Crypto</option>
+                    <option value="Debit Card">Debit Card</option>
+                    <option value="Mobile Payment">Mobile Payment</option>
+                    <option value="Wire Transfer">Wire Transfer</option>
+                    <option value="Unknown">Unknown</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Sender_bank_location">Sender Bank Location</label>
+                <select name="Sender_bank_location" required>
+                    <option value="">Select Sender Location</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Canada">Canada</option>
+                    <option value="China">China</option>
+                    <option value="France">France</option>
+                    <option value="Germany">Germany</option>
+                    <option value="India">India</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Mexico">Mexico</option>
+                    <option value="Nigeria">Nigeria</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Philippines">Philippines</option>
+                    <option value="Russia">Russia</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="South Africa">South Africa</option>
+                    <option value="Thailand">Thailand</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="UAE">UAE</option>
+                    <option value="UK">UK</option>
+                    <option value="USA">USA</option>
+                    <option value="Unknown">Unknown</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="Receiver_bank_location">Receiver Bank Location</label>
+                <select name="Receiver_bank_location" required>
+                    <option value="">Select Receiver Location</option>
+                    <option value="Australia">Australia</option>
+                    <option value="Brazil">Brazil</option>
+                    <option value="Canada">Canada</option>
+                    <option value="China">China</option>
+                    <option value="France">France</option>
+                    <option value="Germany">Germany</option>
+                    <option value="India">India</option>
+                    <option value="Indonesia">Indonesia</option>
+                    <option value="Japan">Japan</option>
+                    <option value="Mexico">Mexico</option>
+                    <option value="Nigeria">Nigeria</option>
+                    <option value="Pakistan">Pakistan</option>
+                    <option value="Philippines">Philippines</option>
+                    <option value="Russia">Russia</option>
+                    <option value="Singapore">Singapore</option>
+                    <option value="South Africa">South Africa</option>
+                    <option value="Thailand">Thailand</option>
+                    <option value="Turkey">Turkey</option>
+                    <option value="UAE">UAE</option>
+                    <option value="UK">UK</option>
+                    <option value="USA">USA</option>
+                    <option value="Unknown">Unknown</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn">Predict Now</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+        <div class="note">
+            Flask ML Project UI
+        </div>
+    </div>
+
+</body>
+</html>
